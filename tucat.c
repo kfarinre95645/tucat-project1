@@ -2,9 +2,14 @@
 #include <fcntl.h>
 #include <stdio.h>
 
-int main(void)
+int main(int argc, char *argv[])
 {
-    int fd = open("test.txt", O_RDONLY);
+    if (argc < 2)
+    {
+        return 1;
+    }
+
+    int fd = open(argv[1], O_RDONLY);
 
     if (fd == -1)
     {
@@ -26,6 +31,8 @@ int main(void)
         close(fd);
         return 1;
     }
+
+    close (fd);
     
     return 0;
 }
