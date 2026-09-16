@@ -14,7 +14,11 @@ int main(void)
 
     char buffer[4096];
 
-    ssize_t n = read(fd, buffer, 4096);
+    ssize_t n;
+    while ((n = read(fd, buffer, 4096))>0)
+    {
+        write(STDOUT_FILENO, buffer, n);
+    }
 
     if (n == -1)
     {
@@ -22,13 +26,6 @@ int main(void)
         close(fd);
         return 1;
     }
-
-    if (n > 0)
-    {
-        write(STDOUT_FILENO, buffer, n);
-    }
-
-    close(fd);
-
+    
     return 0;
 }
